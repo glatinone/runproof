@@ -1,0 +1,4 @@
+{"kind":"prompt","seq":0,"text":"summarize-doc parameter 20","ts_ms":0}
+{"kind":"tool","name":"summarize-doc","param":20,"seq":1,"ts_ms":17}
+{"kind":"file","op":"read","path":"docs/brief_20.md","result":"ok","seq":2,"ts_ms":34}
+{"kind":"result","seq":3,"sha256":"3cf023350f3ce2a9542bfb7f86c289f86fd22b7b38fec3b51344a2fda7ed195a","status":"ok","ts_ms":51}

@@ -1,0 +1,13 @@
+{
+  "by_task": {
+    "db-query": 40,
+    "fix-test": 40,
+    "local-api": 40,
+    "read-repo": 40,
+    "summarize-doc": 40
+  },
+  "event_rows": 920,
+  "generator_sha256": "9399bb2977afa6380cd65b06e116c58e4be0c4a12c078016df311f7b56978b42",
+  "runs": 200,
+  "sha256": "4fbd15b4f1ff5f375a0419e9c8bc5b643c9ae6be4105dd3d3e5bea801ad4438d"
+}

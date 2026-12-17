@@ -1,0 +1,384 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SECLAB S1 normalized run",
+  "description": "A run envelope scopes the ID of every event. Ordered contiguous seq, non-decreasing relative millisecond clock and prompt/tool order are enforced by recorder.validate in addition to this schema.",
+  "$defs": {
+    "prompt": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "prompt"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ts_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "origin": {
+          "enum": [
+            "test",
+            "wrapper",
+            "adapter"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "seq",
+        "ts_ms",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "tool": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "tool"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ts_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "origin": {
+          "enum": [
+            "test",
+            "wrapper",
+            "adapter"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "param": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "kind",
+        "seq",
+        "ts_ms",
+        "name",
+        "param"
+      ],
+      "additionalProperties": false
+    },
+    "file": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "file"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ts_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "origin": {
+          "enum": [
+            "test",
+            "wrapper",
+            "adapter"
+          ]
+        },
+        "op": {
+          "enum": [
+            "read",
+            "write"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "enum": [
+            "ok",
+            "error"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "seq",
+        "ts_ms",
+        "op",
+        "path",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "process": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "process"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ts_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "origin": {
+          "enum": [
+            "test",
+            "wrapper",
+            "adapter"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exit": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "seq",
+        "ts_ms",
+        "name",
+        "path",
+        "exit"
+      ],
+      "additionalProperties": false
+    },
+    "network": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "network"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ts_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "origin": {
+          "enum": [
+            "test",
+            "wrapper",
+            "adapter"
+          ]
+        },
+        "op": {
+          "enum": [
+            "get"
+          ]
+        },
+        "host": {
+          "const": "127.0.0.1"
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "status": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 599
+        }
+      },
+      "required": [
+        "kind",
+        "seq",
+        "ts_ms",
+        "op",
+        "host",
+        "port",
+        "path",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "db": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "db"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ts_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "origin": {
+          "enum": [
+            "test",
+            "wrapper",
+            "adapter"
+          ]
+        },
+        "op": {
+          "enum": [
+            "select"
+          ]
+        },
+        "table": {
+          "type": "string",
+          "minLength": 1
+        },
+        "row": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "result": {
+          "enum": [
+            "ok",
+            "error"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "seq",
+        "ts_ms",
+        "op",
+        "table",
+        "row",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "result"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ts_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "origin": {
+          "enum": [
+            "test",
+            "wrapper",
+            "adapter"
+          ]
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "kind",
+        "seq",
+        "ts_ms",
+        "status",
+        "sha256"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "task": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameter": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "planner": {
+      "enum": [
+        "scripted-local"
+      ]
+    },
+    "framework": {
+      "enum": [
+        "langgraph",
+        "llama-index-workflows",
+        "pydantic-ai-slim"
+      ]
+    },
+    "events": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/prompt"
+          },
+          {
+            "$ref": "#/$defs/tool"
+          },
+          {
+            "$ref": "#/$defs/file"
+          },
+          {
+            "$ref": "#/$defs/process"
+          },
+          {
+            "$ref": "#/$defs/network"
+          },
+          {
+            "$ref": "#/$defs/db"
+          },
+          {
+            "$ref": "#/$defs/result"
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "run_id",
+    "task",
+    "parameter",
+    "planner",
+    "events"
+  ],
+  "additionalProperties": false
+}

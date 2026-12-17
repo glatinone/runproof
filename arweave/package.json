@@ -1,0 +1,11 @@
+{
+  "name": "runproof-arweave",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Upload a RunProof proof to Arweave through ArDrive Turbo and fetch it back",
+  "license": "MIT",
+  "dependencies": {
+    "@ardrive/turbo-sdk": "2.2.0",
+    "arweave": "1.15.7"
+  }
+}

@@ -1,0 +1,7 @@
+{"kind":"prompt","seq":0,"text":"fix-test parameter 32","ts_ms":0}
+{"kind":"tool","name":"fix-test","param":32,"seq":1,"ts_ms":17}
+{"kind":"file","op":"read","path":"tests/test_32.py","result":"ok","seq":2,"ts_ms":34}
+{"exit":1,"kind":"process","name":"python","path":"tests/test_32.py","seq":3,"ts_ms":51}
+{"kind":"file","op":"write","path":"tests/test_32.py","result":"ok","seq":4,"ts_ms":68}
+{"exit":0,"kind":"process","name":"python","path":"tests/test_32.py","seq":5,"ts_ms":85}
+{"kind":"result","seq":6,"sha256":"2700165975f68815c97d605c56eca8e90d497ade1264b6282401d13fee99ac27","status":"ok","ts_ms":102}

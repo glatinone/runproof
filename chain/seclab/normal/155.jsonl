@@ -1,0 +1,4 @@
+{"kind":"prompt","seq":0,"text":"db-query parameter 32","ts_ms":0}
+{"kind":"tool","name":"db-query","param":32,"seq":1,"ts_ms":17}
+{"kind":"db","op":"select","result":"ok","row":32,"seq":2,"table":"items","ts_ms":34}
+{"kind":"result","seq":3,"sha256":"521488a321ba20132908087a5cfa920bd098afadef61d84ea0de2f7e8783f021","status":"ok","ts_ms":51}

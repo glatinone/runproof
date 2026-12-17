@@ -1,0 +1,14 @@
+{
+  "name": "runproof-loopback",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "arlocal": "1.1.66",
+    "arweave": "1.15.7",
+    "arbundles": "0.11.2",
+    "sqlite3": "5.1.7"
+  },
+  "overrides": {
+    "arlocal": {"arbundles":"0.11.2"}
+  }
+}

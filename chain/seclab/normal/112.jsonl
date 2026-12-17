@@ -1,0 +1,4 @@
+{"kind":"prompt","seq":0,"text":"local-api parameter 23","ts_ms":0}
+{"kind":"tool","name":"local-api","param":23,"seq":1,"ts_ms":17}
+{"host":"127.0.0.1","kind":"network","op":"get","path":"/api/item/23","port":18101,"seq":2,"status":200,"ts_ms":34}
+{"kind":"result","seq":3,"sha256":"e99a33a51c38a8540d1c2194254169e3be908425d2c5f82fe1b43bf1f52d5197","status":"ok","ts_ms":51}

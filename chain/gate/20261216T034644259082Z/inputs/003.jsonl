@@ -1,0 +1,4 @@
+{"kind":"prompt","seq":0,"text":"read-repo parameter 1","ts_ms":0}
+{"kind":"tool","name":"read-repo","param":1,"seq":1,"ts_ms":17}
+{"kind":"file","op":"read","path":"src/module_01.py","result":"ok","seq":2,"ts_ms":34}
+{"kind":"result","seq":3,"sha256":"e13df8c44af5dea1e412403910b99cc5a48f2ccbf68a66b3374d6ab9cef9fc65","status":"ok","ts_ms":51}

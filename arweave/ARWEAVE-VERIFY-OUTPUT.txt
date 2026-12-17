@@ -1,0 +1,13 @@
+# Run: 2026-12-17 ~11:15 WIB, Git Bash on Windows 11, Python 3.12.10, cryptography 49.0.0, curl. Gateway: arweave.net.
+$ curl -fsSL https://arweave.net/gL4UbnTDFHzLnwcjcsjZi3odzLikudKjrU3AgUiMcTI -o received.json
+$ sha256sum received.json
+5cf34e3cf9b0f51aba147dcf53963574dd4153bd1ada961a302015ee5cf20e57 received.json
+$ ./runproof verify received.json --pub chain/gate/20261216T034644259082Z/public.pem
+VALID  events=4  root=db9c873fadac9ae7ad16f6924c38394d6c14f1664d1c05b5870998f321eea337
+exit=0
+$ ./runproof verify changed.json --pub chain/gate/20261216T034644259082Z/public.pem
+INVALID: Ed25519 signature mismatch
+exit=1
+$ ./runproof verify received.json --pub wrong-public.pem
+INVALID: Ed25519 signature mismatch
+exit=1

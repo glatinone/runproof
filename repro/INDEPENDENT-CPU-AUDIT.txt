@@ -1,0 +1,4 @@
+Verifier UTC: 2026-12-16T03:50:15.247399+00:00.
+Input results SHA-256: 484e4e97112af40aa2da9375252cf95ff1044737262ca4e7fdb833b091f3dc30. Public PEM SHA-256: 69ac9fb464733ffcc384546464ae825e84509da94ff8b6bdd142b34c91d60413.
+Separate NumPy implementation: 20/20 signatures, event chains, roots, model pins, generated commands and output bytes verified. 20/20 replays matched exactly; 19/20 performed the intended task.
+012.json: 'show byte count' generated 'compute sha256 checksum' instead of 'count utf8 bytes'.
